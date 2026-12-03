@@ -144,3 +144,26 @@ export const TESTIMONIALS = [
       "Janvi brings a genuine builder's mindset to her work. She takes ownership, experiments fearlessly, and cares about the experience as much as the technology behind it. That combination is what makes her stand out.",
   },
 ];
+
+export const CURRENTLY = [
+  {
+    label: "Building",
+    subject: "Orka",
+    description: "Financial OS for freelancers & agencies",
+  },
+  {
+    label: "Exploring",
+    subject: "Midnight",
+    description: "Privacy-focused blockchain technology",
+  },
+  {
+    label: "Learning",
+    subject: "Distributed Systems",
+    description: undefined,
+  },
+  {
+    label: "Experimenting",
+    subject: "AI × Payments",
+    description: undefined,
+  },
+];

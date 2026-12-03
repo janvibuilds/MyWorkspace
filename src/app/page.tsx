@@ -11,6 +11,9 @@ import Contact from "@/components/sections/contact";
 import Footer from "@/components/sections/footer";
 import Testimonials from "@/components/sections/testimonials";
 import SectionSeparator from "@/components/ui/section-separator";
+import GitHubContributions from "@/components/sections/github-contributions";
+import HolopinBoard from "@/components/sections/holopin-board";
+import Currently from "@/components/sections/currently";
 
 export default function Home() {
   // Define sections in order for automated rendering
@@ -23,7 +26,10 @@ export default function Home() {
     <Education key="education" />,
     <Projects key="projects" limit={["Orka", "VibeCode", "Predicare"]} />,
     <Skills key="skills" />,
+    <GitHubContributions key="github" />,
+    <HolopinBoard key="holopin" />,
     <Testimonials key="testimonials" />,
+    <Currently key="currently" />,
     <Contact key="contact" />,
     <Footer key="footer" />,
   ];
