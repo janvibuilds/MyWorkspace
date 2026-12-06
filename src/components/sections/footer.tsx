@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { ABOUT_ME, SOCIAL_LINKS } from "@/app/constants/data";
 import { ArrowUpRight } from "lucide-react";
+import JanviWordmark from "@/components/sections/janvi-wordmark";
 
 export default function Footer() {
   return (
     <footer className="text-center py-6">
+      {/* Wordmark */}
+      <div className="mb-4">
+        <JanviWordmark />
+      </div>
+
       {/* Copyright */}
       <p className="text-sm text-muted-foreground">
         © {new Date().getFullYear()} {ABOUT_ME.name}. All rights reserved.
