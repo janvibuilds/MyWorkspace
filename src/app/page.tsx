@@ -1,5 +1,6 @@
 import React from "react";
 import Navbar from "@/components/sections/navbar";
+import Hero from "@/components/hero/hero";
 import Banner from "@/components/sections/banner";
 import Profile from "@/components/sections/profile";
 import AboutMe from "@/components/sections/about-me";
@@ -19,6 +20,8 @@ export default function Home() {
   // Define sections in order for automated rendering
   const sections = [
     <Navbar key="navbar" />,
+    // Liquid kinetic JANVI — between the navbar and the pixel grid
+    <Hero key="hero" />,
     <Banner key="banner" />,
     <Profile key="profile" />,
     <AboutMe key="about" />,

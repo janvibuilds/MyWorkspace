@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Bricolage_Grotesque, Syne } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
@@ -20,6 +20,14 @@ import {
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
+  preload: true,
+});
+
+// Display font for the kinetic JANVI hero — wide, quirky, stylistic
+const syne = Syne({
+  variable: "--font-syne",
+  subsets: ["latin"],
+  weight: ["800"],
   preload: true,
 });
 
@@ -104,7 +112,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={bricolage.variable}
+      className={`${bricolage.variable} ${syne.variable}`}
       suppressHydrationWarning
       style={{ colorScheme: "dark light" }}
     >
