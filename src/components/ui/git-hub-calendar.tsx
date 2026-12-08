@@ -1,0 +1,178 @@
+"use client";
+
+import { useLayoutEffect, useRef, useState } from "react";
+
+export interface ContributionDay {
+  date: string;
+  count: number;
+}
+
+const LEVEL_CLASSES = [
+  "bg-foreground/[0.08]",
+  "bg-foreground/25",
+  "bg-foreground/45",
+  "bg-foreground/70",
+  "bg-foreground",
+];
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const monthFormatter = new Intl.DateTimeFormat("en", {
+  month: "short",
+  timeZone: "UTC",
+});
+
+const toUTC = (date: string) => new Date(`${date}T00:00:00Z`);
+
+export function GitHubCalendar({
+  data,
+  className,
+}: {
+  data: ContributionDay[];
+  className?: string;
+}) {
+  const [tip, setTip] = useState<{ x: number; label: string } | null>(null);
+  const [tipLeft, setTipLeft] = useState(0);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const tipRef = useRef<HTMLDivElement>(null);
+
+  const days = [...data].sort((a, b) => a.date.localeCompare(b.date));
+  const max = Math.max(1, ...days.map((day) => day.count));
+  const levelOf = (count: number) =>
+    count === 0 ? 0 : Math.max(1, Math.ceil((count / max) * 4));
+
+  const startPad = days.length ? toUTC(days[0].date).getUTCDay() : 0;
+  const cells: (ContributionDay | null)[] = [
+    ...Array<null>(startPad).fill(null),
+    ...days,
+    ...Array<null>((7 - ((startPad + days.length) % 7)) % 7).fill(null),
+  ];
+  const weeks = Math.max(1, Math.ceil(cells.length / 7));
+
+  const months: { col: number; label: string }[] = [];
+  let previousMonth = -1;
+  for (let week = 0; week < weeks; week++) {
+    const firstReal = cells.slice(week * 7, week * 7 + 7).find(Boolean);
+    if (!firstReal) continue;
+    const month = toUTC(firstReal.date).getUTCMonth();
+    if (month !== previousMonth) {
+      months.push({
+        col: week,
+        label: monthFormatter.format(toUTC(firstReal.date)),
+      });
+      previousMonth = month;
+    }
+  }
+
+  useLayoutEffect(() => {
+    if (!tip || !gridRef.current || !tipRef.current) return;
+    const half = tipRef.current.offsetWidth / 2;
+    setTipLeft(Math.min(Math.max(tip.x, half), gridRef.current.offsetWidth - half));
+  }, [tip]);
+
+  const total = days.reduce((sum, day) => sum + day.count, 0);
+  const range = days.length
+    ? `${days[0].date} to ${days[days.length - 1].date}`
+    : "no data";
+
+  const showTip = (
+    event: React.MouseEvent<HTMLSpanElement>,
+    day: ContributionDay,
+  ) => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const cell = event.currentTarget.getBoundingClientRect();
+    const box = grid.getBoundingClientRect();
+    setTip({
+      x: cell.left - box.left + cell.width / 2,
+      label: `${day.count === 0 ? "No" : day.count} contribution${day.count === 1 ? "" : "s"} on ${dateFormatter.format(toUTC(day.date))}`,
+    });
+  };
+
+  return (
+    <div
+      className={className}
+      role="img"
+      aria-label={`GitHub contributions from ${range}: ${total} contributions`}
+    >
+      <div className="flex gap-2">
+        <div className="flex flex-col text-[9px] leading-none text-muted-foreground">
+          <div className="mb-1 h-3" aria-hidden />
+          <div className="grid flex-1 grid-rows-7 gap-[2px]">
+            {WEEKDAYS.map((day, index) => (
+              <span key={day} className="flex items-center justify-end pr-0.5">
+                {index % 2 === 1 ? day.slice(0, 3) : ""}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="min-w-0 flex-1 overflow-x-auto scrollbar-none" data-calendar-scroll>
+          <div className="min-w-[560px]">
+            <div className="relative mb-1 h-3">
+              {months.map(({ col, label }) => (
+                <span
+                  key={`${label}-${col}`}
+                  className="absolute top-0 text-[10px] leading-none text-muted-foreground"
+                  style={{ left: `${(col / weeks) * 100}%` }}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+            <div ref={gridRef} className="relative">
+              {tip && (
+                <div
+                  ref={tipRef}
+                  role="tooltip"
+                  className="pointer-events-none absolute bottom-full z-10 mb-1.5 whitespace-nowrap rounded-md border border-border bg-background px-2 py-1 text-[11px] leading-none text-foreground shadow-md"
+                  style={{ left: tipLeft, transform: "translateX(-50%)" }}
+                >
+                  {tip.label}
+                </div>
+              )}
+              <div
+                className="grid grid-flow-col grid-rows-7 gap-[2px]"
+                style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
+                onMouseLeave={() => setTip(null)}
+              >
+                {cells.map((day, index) =>
+                  day ? (
+                    <span
+                      key={day.date}
+                      data-date={day.date}
+                      data-count={day.count}
+                      className={`aspect-square w-full rounded-[1.5px] transition-colors duration-150 hover:ring-1 hover:ring-foreground/30 ${LEVEL_CLASSES[levelOf(day.count)]}`}
+                      onMouseEnter={(event) => showTip(event, day)}
+                    />
+                  ) : (
+                    <span
+                      key={`pad-${index}`}
+                      aria-hidden
+                      className="aspect-square w-full rounded-[1.5px]"
+                    />
+                  ),
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="mt-2 flex items-center gap-1.5 text-[10px] text-muted-foreground">
+        <span>Less</span>
+        {LEVEL_CLASSES.map((cellClass) => (
+          <span
+            key={cellClass}
+            className={`h-[11px] w-[11px] rounded-[2px] ${cellClass}`}
+          />
+        ))}
+        <span>More</span>
+      </div>
+    </div>
+  );
+}
