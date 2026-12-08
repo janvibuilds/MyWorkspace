@@ -186,7 +186,7 @@ git commit -m "add reusable article card component"
 - Consumes: `ARTICLES` (Task 2), `ArticleCard` (Task 3).
 - Produces: `<section id="writing">` rendered between `#projects` and `#skills` on `/`.
 
-- [ ] **Step 1: Create `writing.tsx`**
+- [x] **Step 1: Create `writing.tsx`**
 
 Server component, default export `Writing`, matching the house style of `skills.tsx`/`testimonials.tsx`:
 
@@ -207,12 +207,12 @@ Server component, default export `Writing`, matching the house style of `skills.
 
 Copy must be `{""}` expressions exactly as above (apostrophe in `I'm` — see Review Focus 1).
 
-- [ ] **Step 2: Insert into `page.tsx`**
+- [x] **Step 2: Insert into `page.tsx`**
 
 Add import: `import Writing from "@/components/sections/writing";`
 Add `<Writing key="writing" />,` in the `sections` array immediately after `<Projects key="projects" limit={["Orka", "VibeCode", "Predicare"]} />,` and before `<Skills key="skills" />`. Nothing else in the file changes.
 
-- [ ] **Step 3: Verify render on dev server**
+- [x] **Step 3: Verify render on dev server**
 
 Run: `npm run dev -- -p 3001` (background), then:
 
@@ -225,12 +225,12 @@ grep -o 'Things I.m building and figuring out.' "$TEMP/opencode/home.html" | wc 
 
 Also confirm DOM order: `grep -oE 'id="(projects|writing|skills)"' "$TEMP/opencode/home.html"` output order = projects, writing, skills.
 
-- [ ] **Step 4: Type-check + lint**
+- [x] **Step 4: Type-check + lint**
 
 Run: `npx tsc --noEmit && npm run lint`
 Expected: exit 0.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/sections/writing.tsx src/app/page.tsx
@@ -247,7 +247,7 @@ git commit -m "add writing section below featured projects"
 **Interfaces:**
 - Consumes: running dev server on port 3001 (from Task 4 Step 3) and Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`.
 
-- [ ] **Step 1: Write `.verify-writing.mjs`**
+- [x] **Step 1: Write `.verify-writing.mjs`**
 
 Copy the launch/error-collection skeleton from `.verify-filter.mjs` (puppeteer-core, `headless: true`, URL `http://localhost:3001/`). Checks — print `PASS/FAIL` per check, exit non-zero on any FAIL, plus screenshot each breakpoint to `C:\Users\ASUS\AppData\Local\Temp\opencode\writing-{desktop,tablet,mobile}.png` and `writing-dark.png`:
 
@@ -261,16 +261,16 @@ Copy the launch/error-collection skeleton from `.verify-filter.mjs` (puppeteer-c
 8. **Themes:** with `.dark` off → card border ≠ page background; with `.dark` on → same assertion; chip readable both times.
 9. **Errors:** no console errors, page errors, or failed requests.
 
-- [ ] **Step 2: Run the script**
+- [x] **Step 2: Run the script**
 
 Run: `node .verify-writing.mjs` (dev server still running on 3001)
 Expected: every check `PASS`, exit code 0. Fix any failure in the new files only, re-run.
 
-- [ ] **Step 3: Eyeball the screenshots**
+- [x] **Step 3: Eyeball the screenshots**
 
 Use the `read` tool on the four PNGs. Expected: section sits between projects and skills; cards look native (dashed borders, Bricolage type, token colors); photos warm/editorial; no layout glitches at any breakpoint or theme. Swap any photo that reads as generic/AI by repeating Task 1 for that image.
 
-- [ ] **Step 4: Production build + repo hygiene**
+- [x] **Step 4: Production build + repo hygiene**
 
 Run: `npm run build`
 Expected: build succeeds.

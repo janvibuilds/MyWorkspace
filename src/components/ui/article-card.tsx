@@ -15,7 +15,7 @@ export default function ArticleCard({ article }: ArticleCardProps) {
           alt={article.alt}
           fill
           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
+          className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105 motion-reduce:transition-none"
         />
         <span className="absolute top-3 left-3 rounded-[var(--radius)] border border-border bg-background/80 px-2 py-1 text-[10px] font-medium uppercase tracking-widest text-foreground backdrop-blur-sm">
           {article.category}
@@ -30,12 +30,13 @@ export default function ArticleCard({ article }: ArticleCardProps) {
           href={article.href}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`Read article: ${article.title}`}
           className="link flex items-center gap-1.5 text-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
         >
           Read article
           <ArrowRight
             aria-hidden="true"
-            className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+            className="w-4 h-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
           />
         </a>
         <time
