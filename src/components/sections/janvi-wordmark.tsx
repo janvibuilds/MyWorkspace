@@ -202,8 +202,7 @@ export default function JanviWordmark(): React.JSX.Element {
         src="/janvi-wordmark.png"
         alt=""
         aria-hidden="true"
-        className="w-full mix-blend-multiply dark:invert dark:mix-blend-screen will-change-transform"
-        style={{ filter: "url(#liquid)" }}
+        className="janvi-mark w-full mix-blend-multiply dark:mix-blend-screen will-change-transform"
       />
     </span>
   );

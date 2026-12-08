@@ -183,6 +183,16 @@ html.lenis body {
     border-color: hsl(var(--border-hover));
   }
 
+  /* JANVI wordmark — displacement filter + theme-aware inversion.
+     Kept here (not as an inline style) so dark mode can append invert(1)
+     to the same filter chain; an inline `filter` would override it. */
+  .janvi-mark {
+    filter: url(#liquid);
+  }
+  .dark .janvi-mark {
+    filter: url(#liquid) invert(1);
+  }
+
   /* View Transition API for theme toggle circular reveal effect */
   ::view-transition-old(root),
   ::view-transition-new(root) {
