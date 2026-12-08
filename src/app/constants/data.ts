@@ -4,6 +4,33 @@
 // Almost everything on the site is driven from the constants below.
 // Replace the placeholder values with your own details.
 
+import type { IconType } from "react-icons";
+import {
+  SiTypescript,
+  SiJavascript,
+  SiRust,
+  SiPython,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiNestjs,
+  SiGraphql,
+  SiPostgresql,
+  SiMongodb,
+  SiRedis,
+  SiSupabase,
+  SiStellar,
+  SiDocker,
+  SiGithubactions,
+  SiLinux,
+  SiPostman,
+  SiFigma,
+} from "react-icons/si";
+import { FaJava, FaAws } from "react-icons/fa6";
+import { TbBrandVscode } from "react-icons/tb";
+
 const DOMAIN = "bejanvi.tech";
 export const BASE_URL = `https://${DOMAIN}`;
 
@@ -51,43 +78,80 @@ export const WEB3FORMS_ACCESS_KEY = "a56a4c50-4084-434d-977a-908dda781b36";
 export { PROJECTS } from "./projects";
 export { ARTICLES, type Article } from "./articles";
 
-// Skill icons shown in the "technical skills" section.
-// Make this YOUR tech stack: add the ones you use, remove the ones you don't.
-// Each entry is a https://skillicons.dev slug — browse that site for all
-// available icons (e.g. "docker", "aws", "go", "rust", "kubernetes", ...).
-export const SKILLS = [
-  // Languages
-  "typescript",
-  "javascript",
-  "rust",
-  "java",
-  "python",
-  // Frontend
-  "react",
-  "nextjs",
-  "tailwind",
-  // Backend
-  "nodejs",
-  "express",
-  "graphql",
-  "prisma",
-  "nestjs",
-  
-  // Databases
-  "postgresql",
-  "mongodb",
-  "redis",
-  "supabase",
-
-  // DevOps & Cloud
-  "aws",
-  "docker",
-  "githubactions",
-  "linux",
-  // Tools
-  "vscode",
-  "postman",
-  "figma", 
+// The "technical stack" section rows: index, category label, and its items.
+// Each item's `icon` is either a react-icons component (monochrome, inherits
+// currentColor) or a local SVG path such as "/tech/soroban.svg".
+export interface TechItem {
+  name: string;
+  icon: IconType | string;
+}
+export interface TechCategory {
+  index: string;
+  category: string;
+  items: TechItem[];
+}
+export const TECH_STACK: TechCategory[] = [
+  {
+    index: "01",
+    category: "Languages",
+    items: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "Rust", icon: SiRust },
+      { name: "Java", icon: FaJava },
+      { name: "Python", icon: SiPython },
+    ],
+  },
+  {
+    index: "02",
+    category: "Frontend",
+    items: [
+      { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
+  },
+  {
+    index: "03",
+    category: "Backend",
+    items: [
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express", icon: SiExpress },
+      { name: "NestJS", icon: SiNestjs },
+      { name: "GraphQL", icon: SiGraphql },
+    ],
+  },
+  {
+    index: "04",
+    category: "Database & Cloud",
+    items: [
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Redis", icon: SiRedis },
+      { name: "Supabase", icon: SiSupabase },
+      { name: "AWS", icon: FaAws },
+    ],
+  },
+  {
+    index: "05",
+    category: "Blockchain & DevOps",
+    items: [
+      { name: "Stellar", icon: SiStellar },
+      { name: "Soroban", icon: "/tech/soroban.svg" },
+      { name: "Docker", icon: SiDocker },
+      { name: "GitHub Actions", icon: SiGithubactions },
+      { name: "Linux", icon: SiLinux },
+    ],
+  },
+  {
+    index: "06",
+    category: "Tools & Design",
+    items: [
+      { name: "VS Code", icon: TbBrandVscode },
+      { name: "Postman", icon: SiPostman },
+      { name: "Figma", icon: SiFigma },
+    ],
+  },
 ];
 
 export const EXPERIENCE = [
