@@ -49,6 +49,7 @@ export const CONTACT_FORM_ENDPOINT = "https://api.web3forms.com/submit";
 export const WEB3FORMS_ACCESS_KEY = "a56a4c50-4084-434d-977a-908dda781b36";
 
 export { PROJECTS } from "./projects";
+export { ARTICLES, type Article } from "./articles";
 
 // Skill icons shown in the "technical skills" section.
 // Make this YOUR tech stack: add the ones you use, remove the ones you don't.
