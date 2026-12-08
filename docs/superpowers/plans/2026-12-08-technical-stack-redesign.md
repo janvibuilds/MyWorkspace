@@ -47,23 +47,23 @@ Input classes/failure modes no single task's gate exercises — each gets a test
 **Interfaces:**
 - Produces: `/tech/soroban.svg` — single-path, monochrome SVG sized to render at 16×16 alongside react-icons glyphs; consumed by Task 3's data (`icon: "/tech/soroban.svg"`).
 
-- [ ] **Step 1: Create the Soroban SVG**
+- [x] **Step 1: Create the Soroban SVG**
 
 Fetch the official Soroban mark from Stellar brand assets (try `https://stellar.org/brand` / Stellar developers brand kit, or the soroban docs static assets). Save a sanitized single-color `<svg>` (viewBox square, one `<path>` filled `#000` — recolors to black; dark-mode readability addressed in Step 3) to `public/tech/soroban.svg`. If no official asset is obtainable, hand-trace the hexagonal Soroban mark from the reference image (`public/Modern Technical Stack Portfolio Section.png`) and record that substitution as a `Ruling:` line in the ledger.
 
-- [ ] **Step 2: Verify the file**
+- [x] **Step 2: Verify the file**
 
 Run: `file public/tech/soroban.svg && head -c 300 public/tech/soroban.svg`
 Expected: XML/SVG data; contains `<svg` and at least one `<path`; no scripts, no external references.
 
-- [ ] **Step 3: Verify dark-theme readability**
+- [x] **Step 3: Verify dark-theme readability**
 
 The badge renders the SVG via `<img>` (which cannot inherit `currentColor`), so the mark must be visible on the dark badge background. Verify by opening the file: if the mark is a solid dark fill, ALSO record in the ledger that Task 3 must render it with `opacity`/`filter` handling OR (preferred, decided here) Task 3 uses an `<img>` inside a badge whose `bg-muted/40` in dark mode is near-black — therefore save the SVG with `fill="#888"` (mid-gray, readable on both light `hsl(0 0% 96%)` and dark `hsl(0 0% 10%)` badge backgrounds) as the final value.
 
 Run: `grep -o 'fill="[^"]*"' public/tech/soroban.svg | head -1`
 Expected: `fill="#888"` (or the traced mark's equivalent single fill).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add public/tech/soroban.svg
@@ -96,7 +96,7 @@ export const TECH_STACK: TechCategory[];  // exactly 6 entries, 25 items total
 
 `SKILLS` is deleted in this task (its only consumer is rewritten in Task 3 — order enforced below).
 
-- [ ] **Step 1: Write the RED check**
+- [x] **Step 1: Write the RED check**
 
 Replace the `SKILLS` export in `data.ts` with `export const TECH_STACK: TechCategory[] = [];` (types declared, empty array) and add a temporary file `src/app/constants/tech-stack.redcheck.tsx`:
 
@@ -110,7 +110,7 @@ export const name: string = first.items[0].name;
 Run: `npx tsc --noEmit`
 Expected: FAIL — `src/components/sections/skills.tsx` errors with `Cannot find name 'SKILLS'` / has no exported member (the old consumer still imports the deleted constant). This is the RED: data shape absent from the consumer's perspective.
 
-- [ ] **Step 2: Implement `TECH_STACK`**
+- [x] **Step 2: Implement `TECH_STACK`**
 
 In `data.ts`, add `import type { IconType } from "react-icons";` at top and fill `TECH_STACK` with the six categories verbatim from Global Constraints. Icon mapping (all verified present in installed react-icons):
 
@@ -124,14 +124,14 @@ In `data.ts`, add `import type { IconType } from "react-icons";` at top and fill
 
 Keep the file's "EDIT THIS FILE" comment spirit: replace the old skillicons-slug comment with a one-line note that icons are react-icons components (or a local path).
 
-- [ ] **Step 3: Remove the temp consumer, run gates**
+- [x] **Step 3: Remove the temp consumer, run gates**
 
 Delete `src/app/constants/tech-stack.redcheck.tsx` (it type-checked the shape in Step 1's run; skills.tsx still fails until Task 3 — so instead: keep the redcheck file, and re-add a minimal `SKILLS` stub? **No** — decided order: the redcheck proves the shape, skills.tsx breakage is expected until Task 3 runs in the same session).
 
 Run: `npx tsc --noEmit`
 Expected: FAIL only in `src/components/sections/skills.tsx` (missing `SKILLS`) — zero errors in `data.ts` or the redcheck file. Record this expected-red state in the ledger before proceeding; Task 3 immediately follows in the same session (tasks 2→3 are one review unit if executed separately).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/app/constants/data.ts src/app/constants/tech-stack.redcheck.tsx
@@ -152,7 +152,7 @@ git commit -m "add grouped tech stack data"
 - Consumes: `TECH_STACK`, `TechItem`, `TechCategory` (Task 2).
 - Produces: `<section id="skills">` with `h2` heading — unchanged export/position for `page.tsx`.
 
-- [ ] **Step 1: Implement the section**
+- [x] **Step 1: Implement the section**
 
 Server component (no `"use client"`), default export `Skills`. Structure:
 
@@ -199,14 +199,14 @@ Header block:
 
 Decisions locked (from spec): outer rows `divide-y divide-border` + `border-b` = thin solid horizontal separators; inner badge column `border-l border-dashed border-border` = dashed vertical divider (mobile: no `border-l`, stacked — `flex-col` base, `sm:` restores row); `w-48` on the index+category group instead of spec's `w-36` **only if** `Database & Cloud`/`Blockchain & DevOps` overflow at `sm` — measure at Step 3, default to spec `w-36`, widen if the overlap test at 768px fails (ledger any change).
 
-- [ ] **Step 2: Type-check + remove temp**
+- [x] **Step 2: Type-check + remove temp**
 
 Delete `src/app/constants/tech-stack.redcheck.tsx`.
 
 Run: `npx tsc --noEmit`
 Expected: exit 0 — no `SKILLS` errors, no redcheck errors.
 
-- [ ] **Step 3: Verify on dev server (RED→GREEN for structure)**
+- [x] **Step 3: Verify on dev server (RED→GREEN for structure)**
 
 The user's dev server runs at `http://localhost:3000` (never kill it). Run:
 
@@ -220,7 +220,7 @@ grep -o 'skillicons.dev' "$H" | wc -l      # expected: 0 (old icons gone)
 
 If dev server hasn't picked up changes after ~10s, re-curl (HMR lag), up to 5 tries.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/sections/skills.tsx src/app/constants/data.ts
@@ -242,7 +242,7 @@ git commit -m "redesign technical stack section as numbered rows"
 - Consumes: the live section on `http://localhost:3000`.
 - Produces: pass/fail evidence for all Review Focus lines + screenshots.
 
-- [ ] **Step 1: Write `.verify-skills.mjs`**
+- [x] **Step 1: Write `.verify-skills.mjs`**
 
 Skeleton copied from `.verify-writing.mjs` (puppeteer-core, `C:/Program Files/Google/Chrome/Application/chrome.exe`, `waitUntil: "domcontentloaded"`, bounded image waits, scroll-into-view before measuring). Checks (each a `check(name, pass, detail)`):
 
@@ -259,16 +259,16 @@ Skeleton copied from `.verify-writing.mjs` (puppeteer-core, `C:/Program Files/Go
 Run: `node .verify-skills.mjs`
 Expected: all checks PASS, exit 0. (Tailwind v4 note: hover transitions read `border-color`/`background-color` — not `transform` — so no scale/translate pitfalls here.)
 
-- [ ] **Step 2: Eyeball screenshots vs reference + neighbors**
+- [x] **Step 2: Eyeball screenshots vs reference + neighbors**
 
 Use `read` on `skills-desktop.png`, `skills-tablet.png`, `skills-mobile.png`, `skills-dark.png`. Compare against `public/Modern Technical Stack Portfolio Section.png` (composition: header scale, row rhythm, badge alignment) and against the Writing section above / GitHub section below (spacing, dashed borders, type). If composition deviates visibly, fix classes in `skills.tsx`, re-run Step 1.
 
-- [ ] **Step 3: Production build + repo hygiene**
+- [x] **Step 3: Production build + repo hygiene**
 
 Run: `npm run build 2>&1 | tail -5` → exit 0, all routes intact.
 Run: `git status --short` → only user's pre-existing files (`globals.css`, `janvi-wordmark.tsx`, `.verify-filter.mjs`, screenshots, reference PNG) plus `.verify-skills.mjs` untracked; no other section file modified.
 
-- [ ] **Step 4: Commit docs**
+- [x] **Step 4: Commit docs**
 
 ```bash
 git add docs/superpowers/specs/2026-12-08-technical-stack-redesign-design.md docs/superpowers/plans/2026-12-08-technical-stack-redesign.md
