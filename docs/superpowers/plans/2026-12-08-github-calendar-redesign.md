@@ -1,6 +1,6 @@
 # GitHub Calendar Redesign Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Replace the GitHub contributions section's visual implementation with a faithful, monochrome rebuild of the shared 21st.dev GitHub Calendar component, fed by real contribution data for `janvibuilds`, fetched server-side with an hourly cache.
 
@@ -41,14 +41,14 @@
 - Consumes: `http://localhost:3000/` (user's dev server) and the public contributions API (fetched from Node inside the script).
 - Produces: `check(name, pass, detail)` accumulator → `PASS`/`FAIL` lines + exit code 0/1; screenshots `github-desktop-light.png`, `github-desktop-dark.png`, `github-tablet.png`, `github-mobile.png` in `C:/Users/ASUS/AppData/Local/Temp/opencode`.
 
-- [ ] **Step 1: Commit the approved design doc and this plan**
+- [x] **Step 1: Commit the approved design doc and this plan**
 
 ```bash
 git add docs/superpowers/specs/2026-12-08-github-calendar-redesign-design.md docs/superpowers/plans/2026-12-08-github-calendar-redesign.md
 git commit -m "docs: GitHub calendar redesign design and implementation plan"
 ```
 
-- [ ] **Step 2: Write the script**
+- [x] **Step 2: Write the script**
 
 Skeleton identical to `.verify-skills.mjs`: `puppeteer-core`, `executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe"`, viewport 1280×800, `emulateMediaFeatures` prefers-reduced-motion no-preference, `setTheme(dark)` helper toggling `document.documentElement.classList` `dark` + `colorScheme`, console/pageerror collection (ignore favicon 404s), request-URL collection via `p.on("request", …)`, `check(name, pass, detail)`, final summary + `process.exit`. Fetch the API once in Node:
 
@@ -90,7 +90,7 @@ Assert exactly these checks, in this order:
 
 Screenshots after the layout/theme checks: full `#github` element at 1280 light, 1280 dark, 768, 375.
 
-- [ ] **Step 3: Run it to watch it fail (RED)**
+- [x] **Step 3: Run it to watch it fail (RED)**
 
 Run: `node .verify-github.mjs; echo "exit: $?"`
 Expected: exit 1. Checks that already hold on the old section may pass (1–3, possibly 5 and the overflow checks); check 18 fails on old code (it fetches the API client-side); everything specific to the new calendar (4, 6–17, 19) fails. If a check crashes instead of failing (TypeError from a missing selector), harden it to report FAIL with a `missing` detail.
@@ -107,7 +107,7 @@ Expected: exit 1. Checks that already hold on the old section may pass (1–3, p
 - Consumes: `public` contributions API (Task 1's verify script pins the DOM contracts).
 - Produces: `GitHubCalendar({ data, className }: { data: ContributionDay[]; className?: string })` and `interface ContributionDay { date: string; count: number }` from `@/components/ui/git-hub-calendar`; DOM: `[data-date]`/`[data-count]` on day cells, `[role="tooltip"]` for the tooltip, `[data-calendar-scroll]` on the horizontal scroller, `role="img"` + `aria-label` on the calendar root.
 
-- [ ] **Step 1: Create `src/components/ui/git-hub-calendar.tsx`**
+- [x] **Step 1: Create `src/components/ui/git-hub-calendar.tsx`**
 
 The visual details below are not determined by the tests, so the full structure is specified (this mirrors the 21st.dev demo's behaviour: 7-row grid-flow-col, `repeat(weeks, minmax(0, 1fr))` columns, `ceil(count / max × 4)` levels, tooltip clamped to the grid width):
 
@@ -286,7 +286,7 @@ export function GitHubCalendar({
 }
 ```
 
-- [ ] **Step 2: Replace `src/components/sections/github-contributions.tsx`**
+- [x] **Step 2: Replace `src/components/sections/github-contributions.tsx`**
 
 ```tsx
 import Link from "next/link";
@@ -373,17 +373,17 @@ export default async function GitHubContributions() {
 }
 ```
 
-- [ ] **Step 3: Run verification (GREEN)**
+- [x] **Step 3: Run verification (GREEN)**
 
 Run: `node .verify-github.mjs; echo "exit: $?"`
 Expected: exit 0, all checks PASS. If a check fails, decide product-bug vs test-bug: fix the test only when its expectation is demonstrably wrong (record the justification in one line), otherwise fix the product. Screenshots land in the temp dir.
 
-- [ ] **Step 4: Type-check**
+- [x] **Step 4: Type-check**
 
 Run: `npx tsc --noEmit`
 Expected: exit 0.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/components/ui/git-hub-calendar.tsx src/components/sections/github-contributions.tsx
@@ -397,22 +397,22 @@ git commit -m "feat: rebuild GitHub contributions calendar with real data"
 **Files:**
 - No new files; re-run gates, eyeball screenshots, tick this plan.
 
-- [ ] **Step 1: Production build**
+- [x] **Step 1: Production build**
 
 Run: `npm run build`
 Expected: exit 0. Note the `/` route line: with the hourly fetch revalidate it should show an ISR revalidate of 1h (or static with a revalidate column). Record what it shows.
 
-- [ ] **Step 2: Full verify + visual comparison**
+- [x] **Step 2: Full verify + visual comparison**
 
 Run: `node .verify-github.mjs` → exit 0.
 Then view the four screenshots with the `read` tool (`github-desktop-dark.png`, `github-desktop-light.png`, `github-tablet.png`, `github-mobile.png`) against the neighbouring sections' design language and the old section's screenshots: month labels aligned, cells compact and consistent, tooltip legible, mono ramp readable in both themes, no awkward wrapping, no overflow. Fix any visual deviation (product change → re-run Task 2 Step 3–4 and re-commit).
 
-- [ ] **Step 3: Footprint check**
+- [x] **Step 3: Footprint check**
 
 Run: `git status --porcelain`
 Expected beyond the user's pre-existing files (`src/app/globals.css`, `src/components/sections/janvi-wordmark.tsx`, `.verify-filter.mjs`, `.verify-skills.mjs`, `.verify-writing.mjs`, `.verify-footer.mjs`, `.crop-ref.mjs`, `public/*.png` reference images, `.superpowers/`): only `.verify-github.mjs` (untracked, by convention) and `docs/superpowers/plans/2026-12-08-github-calendar-redesign.md` (about to be ticked). Nothing else.
 
-- [ ] **Step 4: Tick plan checkboxes and commit**
+- [x] **Step 4: Tick plan checkboxes and commit**
 
 Check every `- [x]` in this file, then:
 
