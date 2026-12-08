@@ -37,9 +37,11 @@ export function GitHubCalendar({
   data: ContributionDay[];
   className?: string;
 }) {
-  const [tip, setTip] = useState<{ x: number; label: string } | null>(null);
+  const [tip, setTip] = useState<{ x: number; y: number; label: string } | null>(
+    null,
+  );
   const [tipLeft, setTipLeft] = useState(0);
-  const gridRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
 
   const days = [...data].sort((a, b) => a.date.localeCompare(b.date));
@@ -70,10 +72,14 @@ export function GitHubCalendar({
     }
   }
 
+  // Keep the tooltip inside the visible width (it sits outside the scroller,
+  // so this is the window the user can actually see).
   useLayoutEffect(() => {
-    if (!tip || !gridRef.current || !tipRef.current) return;
+    if (!tip || !containerRef.current || !tipRef.current) return;
     const half = tipRef.current.offsetWidth / 2;
-    setTipLeft(Math.min(Math.max(tip.x, half), gridRef.current.offsetWidth - half));
+    setTipLeft(
+      Math.min(Math.max(tip.x, half), containerRef.current.offsetWidth - half),
+    );
   }, [tip]);
 
   const total = days.reduce((sum, day) => sum + day.count, 0);
@@ -85,12 +91,13 @@ export function GitHubCalendar({
     event: React.MouseEvent<HTMLSpanElement>,
     day: ContributionDay,
   ) => {
-    const grid = gridRef.current;
-    if (!grid) return;
+    const container = containerRef.current;
+    if (!container) return;
     const cell = event.currentTarget.getBoundingClientRect();
-    const box = grid.getBoundingClientRect();
+    const box = container.getBoundingClientRect();
     setTip({
       x: cell.left - box.left + cell.width / 2,
+      y: cell.top - box.top,
       label: `${day.count === 0 ? "No" : day.count} contribution${day.count === 1 ? "" : "s"} on ${dateFormatter.format(toUTC(day.date))}`,
     });
   };
@@ -101,7 +108,21 @@ export function GitHubCalendar({
       role="img"
       aria-label={`GitHub contributions from ${range}: ${total} contributions`}
     >
-      <div className="flex gap-2">
+      <div ref={containerRef} className="relative flex gap-2">
+        {tip && (
+          <div
+            ref={tipRef}
+            role="tooltip"
+            className="pointer-events-none absolute z-10 whitespace-nowrap rounded-md border border-border bg-background px-2 py-1 text-[11px] leading-none text-foreground shadow-md"
+            style={{
+              left: tipLeft,
+              top: tip.y,
+              transform: "translate(-50%, calc(-100% - 6px))",
+            }}
+          >
+            {tip.label}
+          </div>
+        )}
         <div className="flex flex-col text-[9px] leading-none text-muted-foreground">
           <div className="mb-1 h-3" aria-hidden />
           <div className="grid flex-1 grid-rows-7 gap-[2px]">
@@ -125,40 +146,28 @@ export function GitHubCalendar({
                 </span>
               ))}
             </div>
-            <div ref={gridRef} className="relative">
-              {tip && (
-                <div
-                  ref={tipRef}
-                  role="tooltip"
-                  className="pointer-events-none absolute bottom-full z-10 mb-1.5 whitespace-nowrap rounded-md border border-border bg-background px-2 py-1 text-[11px] leading-none text-foreground shadow-md"
-                  style={{ left: tipLeft, transform: "translateX(-50%)" }}
-                >
-                  {tip.label}
-                </div>
+            <div
+              className="grid grid-flow-col grid-rows-7 gap-[2px]"
+              style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
+              onMouseLeave={() => setTip(null)}
+            >
+              {cells.map((day, index) =>
+                day ? (
+                  <span
+                    key={day.date}
+                    data-date={day.date}
+                    data-count={day.count}
+                    className={`aspect-square w-full rounded-[1.5px] transition-colors duration-150 hover:ring-1 hover:ring-foreground/30 ${LEVEL_CLASSES[levelOf(day.count)]}`}
+                    onMouseEnter={(event) => showTip(event, day)}
+                  />
+                ) : (
+                  <span
+                    key={`pad-${index}`}
+                    aria-hidden
+                    className="aspect-square w-full rounded-[1.5px]"
+                  />
+                ),
               )}
-              <div
-                className="grid grid-flow-col grid-rows-7 gap-[2px]"
-                style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
-                onMouseLeave={() => setTip(null)}
-              >
-                {cells.map((day, index) =>
-                  day ? (
-                    <span
-                      key={day.date}
-                      data-date={day.date}
-                      data-count={day.count}
-                      className={`aspect-square w-full rounded-[1.5px] transition-colors duration-150 hover:ring-1 hover:ring-foreground/30 ${LEVEL_CLASSES[levelOf(day.count)]}`}
-                      onMouseEnter={(event) => showTip(event, day)}
-                    />
-                  ) : (
-                    <span
-                      key={`pad-${index}`}
-                      aria-hidden
-                      className="aspect-square w-full rounded-[1.5px]"
-                    />
-                  ),
-                )}
-              </div>
             </div>
           </div>
         </div>
