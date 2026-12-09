@@ -8,6 +8,10 @@ import {
 const CONTRIBUTIONS_API =
   "https://github-contributions-api.jogruber.de/v4/janvibuilds?y=last";
 
+// Display window: last Feb → today (user's choice — fewer columns, bigger
+// numbered circles). Year for the total label derives from this constant.
+const START_DATE = "2026-02-01";
+
 interface ContributionsResponse {
   total: Record<string, number>;
   contributions: { date: string; count: number; level: number }[];
@@ -24,7 +28,7 @@ async function getContributions(): Promise<{
     if (!response.ok) return null;
     const data: ContributionsResponse = await response.json();
     const days = data.contributions
-      .slice(-365)
+      .filter(({ date }) => date >= START_DATE)
       .map(({ date, count }) => ({ date, count }));
     return { days, total: days.reduce((sum, day) => sum + day.count, 0) };
   } catch {
@@ -45,8 +49,8 @@ export default async function GitHubContributions() {
         <div className="p-4">
           <div className="flex items-center justify-between mb-3">
             <p className="text-sm text-muted-foreground">
-              {contributions.total.toLocaleString("en")} contributions in the
-              last year
+              {contributions.total.toLocaleString("en")} contributions in{" "}
+              {START_DATE.slice(0, 4)}
             </p>
             <Link
               href="https://github.com/janvibuilds"
