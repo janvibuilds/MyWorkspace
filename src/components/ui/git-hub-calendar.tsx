@@ -9,13 +9,11 @@ export interface ContributionDay {
 
 const LEVEL_CLASSES = [
   "bg-foreground/[0.08]",
-  "bg-foreground/25",
-  "bg-foreground/45",
-  "bg-foreground/70",
+  "bg-foreground/30",
+  "bg-foreground/55",
+  "bg-foreground/80",
   "bg-foreground",
 ];
-
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -48,6 +46,10 @@ export function GitHubCalendar({
   const max = Math.max(1, ...days.map((day) => day.count));
   const levelOf = (count: number) =>
     count === 0 ? 0 : Math.max(1, Math.ceil((count / max) * 4));
+  // Contrast rule (proven by the verify script's >=3:1 checks in both
+  // themes): level 1 reads light-on-dark, levels 2-4 flip to dark text.
+  const textClassOf = (level: number) =>
+    level === 0 ? "" : level === 1 ? "text-foreground" : "text-background";
 
   const startPad = days.length ? toUTC(days[0].date).getUTCDay() : 0;
   const cells: (ContributionDay | null)[] = [
@@ -123,16 +125,6 @@ export function GitHubCalendar({
             {tip.label}
           </div>
         )}
-        <div className="flex flex-col text-[9px] leading-none text-muted-foreground">
-          <div className="mb-1 h-3" aria-hidden />
-          <div className="grid flex-1 grid-rows-7 gap-[2px]">
-            {WEEKDAYS.map((day, index) => (
-              <span key={day} className="flex items-center justify-end pr-0.5">
-                {index % 2 === 1 ? day.slice(0, 3) : ""}
-              </span>
-            ))}
-          </div>
-        </div>
         <div className="min-w-0 flex-1 overflow-x-auto scrollbar-none" data-calendar-scroll>
           <div className="min-w-[560px]">
             <div className="relative mb-1 h-3">
@@ -157,14 +149,20 @@ export function GitHubCalendar({
                     key={day.date}
                     data-date={day.date}
                     data-count={day.count}
-                    className={`aspect-square w-full rounded-[1.5px] transition-colors duration-150 hover:ring-1 hover:ring-foreground/30 ${LEVEL_CLASSES[levelOf(day.count)]}`}
+                    className={`flex aspect-square w-full items-center justify-center overflow-hidden rounded-full transition-colors duration-150 hover:ring-1 hover:ring-foreground/30 ${LEVEL_CLASSES[levelOf(day.count)]} ${textClassOf(levelOf(day.count))}`}
                     onMouseEnter={(event) => showTip(event, day)}
-                  />
+                  >
+                    {day.count > 0 && (
+                      <span className="text-[7px] sm:text-[8px] leading-none tabular-nums">
+                        {day.count}
+                      </span>
+                    )}
+                  </span>
                 ) : (
                   <span
                     key={`pad-${index}`}
                     aria-hidden
-                    className="aspect-square w-full rounded-[1.5px]"
+                    className="aspect-square w-full rounded-full"
                   />
                 ),
               )}
@@ -177,7 +175,7 @@ export function GitHubCalendar({
         {LEVEL_CLASSES.map((cellClass) => (
           <span
             key={cellClass}
-            className={`h-[11px] w-[11px] rounded-[2px] ${cellClass}`}
+            className={`h-[11px] w-[11px] rounded-full ${cellClass}`}
           />
         ))}
         <span>More</span>
