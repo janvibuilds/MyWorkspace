@@ -57,7 +57,7 @@ Numbers use `tabular-nums` so 1-digit and 2-digit counts don't wobble the circle
 ### 6. Interactions
 
 - Tooltip: unchanged (already minimal and correct).
-- Hover: subtle — `hover:ring-1 hover:ring-foreground/40` on the circle plus the existing `transition-colors`; no scale transforms (keeps layout rock-steady at 365 cells). Numbers stay readable during hover (ring doesn't cover the text).
+- Hover: subtle — `hover:ring-1 hover:ring-foreground/30` on the circle plus the existing `transition-colors`; no scale transforms (keeps layout rock-steady at 365 cells). Numbers stay readable during hover (ring doesn't cover the text).
 
 ### 7. Accessibility
 

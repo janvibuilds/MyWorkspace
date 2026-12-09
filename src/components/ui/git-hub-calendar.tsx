@@ -143,13 +143,23 @@ export function GitHubCalendar({
               style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
               onMouseLeave={() => setTip(null)}
             >
-              {cells.map((day, index) =>
-                day ? (
+              {cells.map((day, index) => {
+                if (!day) {
+                  return (
+                    <span
+                      key={`pad-${index}`}
+                      aria-hidden
+                      className="aspect-square w-full rounded-full"
+                    />
+                  );
+                }
+                const level = levelOf(day.count);
+                return (
                   <span
                     key={day.date}
                     data-date={day.date}
                     data-count={day.count}
-                    className={`flex aspect-square w-full items-center justify-center overflow-hidden rounded-full transition-colors duration-150 hover:ring-1 hover:ring-foreground/30 ${LEVEL_CLASSES[levelOf(day.count)]} ${textClassOf(levelOf(day.count))}`}
+                    className={`flex aspect-square w-full items-center justify-center overflow-hidden rounded-full transition-colors duration-150 hover:ring-1 hover:ring-foreground/30 ${LEVEL_CLASSES[level]} ${textClassOf(level)}`}
                     onMouseEnter={(event) => showTip(event, day)}
                   >
                     {day.count > 0 && (
@@ -158,14 +168,8 @@ export function GitHubCalendar({
                       </span>
                     )}
                   </span>
-                ) : (
-                  <span
-                    key={`pad-${index}`}
-                    aria-hidden
-                    className="aspect-square w-full rounded-full"
-                  />
-                ),
-              )}
+                );
+              })}
             </div>
           </div>
         </div>

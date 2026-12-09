@@ -18,7 +18,7 @@ Bring the `#experience` and `#education` sections in line with the user's Linked
 | 2 | Contra | Freelance Developer | Apr 2023 - Present | Remote | **new** |
 | 3 | Sen4a Recruiters | Backend Engineer Intern | **Mar 2025 - Jun 2025** (synced from Sep 2025) | Remote / Tokyo, Japan | date synced, rest kept |
 | 4 | Edunet Foundation | Cyber Security Intern | Jan 2025 - Feb 2025 | Remote / India | **new** |
-| 5 | Asterics Compute | Software Developer Intern | Nov 2024 - Jan 2025 | Remote / Arunachal Pradesh, India | **new** |
+| 5 | Asterics Compute | Software Developer Intern | Nov 2024 - Jan 2025 | Remote / Bhubaneswar Odisha, India (user-corrected) | **new** |
 
 - Ceeras: **excluded** (user instruction).
 - New rows need `description` + `skills` (component renders them): **drafted by me, placeholders the user edits after** — kept deliberately generic (no invented metrics/claims): Contra = client-facing full-stack/Web3 contract work; Edunet = security coursework/auditing fundamentals; Asterics = product feature development.
@@ -34,6 +34,8 @@ Bring the `#experience` and `#education` sections in line with the user's Linked
 - Renders as `Score: 92% PCM` / `Score: 91%` via the existing `Score: {score}` line.
 - Years **2022 / 2020** are my inference (B.Tech starts Nov 2022) — flagged to the user for correction.
 - `institutionLink`: **user-supplied during implementation** — `https://www.presidencyschool.co.in/` on both school rows (supersedes the initial no-link call; renders the real URL instead of the `href="#"` fallback).
+- `location` (Asterics): **user-corrected during implementation** — `Remote / Bhubaneswar Odisha, India` supersedes the Arunachal value drafted from the screenshot (landed in `20fcf75`; independently matches LinkedIn's company location).
+- Logos + company links on the three new rows: **user-requested during implementation** — supersedes decision #1 below. `companyLink` set to the real company URLs; logos stored in `public/logos/` (`contra.png` from the supplied share-link, `edunet.png` from the supplied share-link, `asterics.png` from the pasted image, square-padded), `logo` values `/logos/contra.png`, `/logos/edunet.png`, `/logos/asterics.png`. Sen4a's existing logo asset (`Screenshot 2026-08-08 195416.png`) was missing from the working tree and restored from git history (`ce23237`).
 
 ## Approaches considered
 
