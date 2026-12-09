@@ -160,22 +160,49 @@ export const EXPERIENCE = [
     companyLink: "https://www.risein.com/",
     logo: "https://www.risein.com/risein-favicon/favicon.svg",
     role: "Stellar Journey to Mastery & Midnight Program",
-    period: "Feb 2026 - Present",
+    period: "Jan 2026 - Present",
     location: "Remote, Global",
     description:
       "Built LumenShake, a full-stack cross-border payroll platform using Next.js, Node.js, PostgreSQL, Stellar, Soroban, and MoneyGram APIs, enabling employers to send USDC payroll globally with seamless local fiat cash-out through MoneyGram. Developed end-to-end payment infrastructure by integrating Stellar wallet authentication, Soroban smart contracts, backend APIs, and secure transaction workflows.",
     skills: ["Next.js", "Node.js", "PostgreSQL", "Stellar", "Soroban", "TypeScript"],
   },
   {
+    company: "Contra",
+    role: "Freelance Developer",
+    period: "Apr 2023 - Present",
+    location: "Remote",
+    description:
+      "Work directly with clients end-to-end — taking requirements from kickoff through design, development, and deployment of full-stack and Web3 applications. Scope spans marketing sites, dashboards, and dApps delivered on contract, with an emphasis on shipping quickly without cutting corners on quality.",
+    skills: ["Next.js", "TypeScript", "React", "Node.js", "Web3"],
+  },
+  {
     company: "Sen4a Recruiters",
     companyLink: "https://www.sen4a-recruiters.com/",
     logo: "/Screenshot 2026-08-08 195416.png",
     role: "Backend Engineer Intern",
-    period: "Mar 2025 - Sep 2025",
+    period: "Mar 2025 - Jun 2025",
     location: "Remote / Tokyo, Japan",
     description:
       "Engineered scalable backend services for a recruitment platform using TypeScript, NestJS, PostgreSQL, GraphQL, Knex.js, and microservices, optimizing database performance, API efficiency, and caching strategies.",
     skills: ["TypeScript", "NestJS", "PostgreSQL", "GraphQL", "Knex.js", "Microservices"],
+  },
+  {
+    company: "Edunet Foundation",
+    role: "Cyber Security Intern",
+    period: "Jan 2025 - Feb 2025",
+    location: "Remote / India",
+    description:
+      "Completed a focused cyber security internship covering network security fundamentals, web application vulnerability assessment, and secure coding practices. Hands-on work included penetration-testing labs, OWASP Top 10 analysis, and documenting findings with recommended remediations.",
+    skills: ["Cyber Security", "Vulnerability Assessment", "OWASP", "Network Security", "Secure Coding"],
+  },
+  {
+    company: "Asterics Compute",
+    role: "Software Developer Intern",
+    period: "Nov 2024 - Jan 2025",
+    location: "Remote / Arunachal Pradesh, India",
+    description:
+      "Built and shipped product features across the stack for a compute platform — developing backend APIs, integrating third-party services, and refining the front-end experience. Worked in a fast-moving team reviewing code, fixing bugs, and iterating on user feedback.",
+    skills: ["React", "Node.js", "TypeScript", "REST APIs", "Git"],
   },
 ];
 
@@ -186,6 +213,18 @@ export const EDUCATION = [
     institutionLink: "https://aktu.ac.in/",
     period: "Nov 2022 - Jun 2026",
     score: "8.5 CGPA",
+  },
+  {
+    degree: "Class 12th (PCM)",
+    institution: "Presidency Public School",
+    period: "2022",
+    score: "92% PCM",
+  },
+  {
+    degree: "Class 10th",
+    institution: "Presidency Public School",
+    period: "2020",
+    score: "91%",
   },
 ];
 
