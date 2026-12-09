@@ -40,14 +40,14 @@
 - Consumes: `http://localhost:3000/` (user's dev server).
 - Produces: the 7-check `check(name, pass, detail)` report below; DOM it pins: `#experience` rows are the `CollapsibleGrid` headers (company text via the `@ {company}` link), `#education` rows are `divide-y` children with `.link` institution and `Score: …` paragraph.
 
-- [ ] **Step 1: Commit the approved design doc**
+- [x] **Step 1: Commit the approved design doc**
 
 ```bash
 git add docs/superpowers/specs/2026-12-09-experience-education-content-design.md
 git commit -m "docs: experience + education content design"
 ```
 
-- [ ] **Step 2: Write the script**
+- [x] **Step 2: Write the script**
 
 Create `.verify-exp.mjs` — same skeleton as `.verify-github.mjs` (puppeteer launch, `check()` helper, console-error listener, `OUT` screenshots dir). Seven checks, in order:
 
@@ -63,7 +63,7 @@ Create `.verify-exp.mjs` — same skeleton as `.verify-github.mjs` (puppeteer la
 
 Screenshots at the end: `#experience` and `#education` clips → `${OUT}/exp-section.png`, `${OUT}/edu-section.png` using the hold-scroll + full-viewport `shotSection` pattern from `.verify-github.mjs`.
 
-- [ ] **Step 3: Run it to watch it fail (RED)**
+- [x] **Step 3: Run it to watch it fail (RED)**
 
 Run: `node .verify-exp.mjs; echo "exit: $?"`
 Expected: exit 1. Checks 1 (2 rows), 2 (wrong periods), 4 (RiseIn/Sen4a content pass but count is 2 — report detail shows `rows: 2`), 5 (1 education entry) fail; 3, 6, 7 pass against current data. If a check crashes on a missing selector, harden it to report FAIL with a `missing` detail.
@@ -79,7 +79,7 @@ Expected: exit 1. Checks 1 (2 rows), 2 (wrong periods), 4 (RiseIn/Sen4a content 
 - Consumes: Task 1's checks pin the DOM these arrays produce.
 - Produces: same exported names (`EXPERIENCE`, `EDUCATION`); later tasks rely only on the rendered output.
 
-- [ ] **Step 1: Sync dates, insert rows, append education**
+- [x] **Step 1: Sync dates, insert rows, append education**
 
 In `EXPERIENCE`:
 1. RiseIn `period`: `"Feb 2026 - Present"` → `"Jan 2026 - Present"`.
@@ -143,17 +143,17 @@ In `EDUCATION`, append after the B.Tech entry:
 },
 ```
 
-- [ ] **Step 2: Type-check**
+- [x] **Step 2: Type-check**
 
 Run: `npx tsc --noEmit`
 Expected: exit 0.
 
-- [ ] **Step 3: Run verification (GREEN)**
+- [x] **Step 3: Run verification (GREEN)**
 
 Run: `node .verify-exp.mjs; echo "exit: $?"`
 Expected: exit 0, 7/7 checks pass. If a check fails, decide product-bug vs test-bug: fix the test only when its expectation is demonstrably wrong (ledger the justification), otherwise fix the data.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/app/constants/data.ts
@@ -166,22 +166,22 @@ git commit -m "feat: sync experience to LinkedIn and add school education"
 
 **Files:** no new files; re-run gates, eyeball screenshots, tick this plan.
 
-- [ ] **Step 1: Production build**
+- [x] **Step 1: Production build**
 
 Run: `npm run build`
 Expected: exit 0; `/` route still `Revalidate 1h`.
 
-- [ ] **Step 2: Full verify + visual comparison**
+- [x] **Step 2: Full verify + visual comparison**
 
 Run: `node .verify-exp.mjs` → 7/7 (plus `node .verify-github.mjs` → 29/29 to prove the calendar section is untouched).
 View `exp-section.png` and `edu-section.png` (in `C:/Users/ASUS/AppData/Local/Temp/opencode`) with the `read` tool: 5 rows in image order, no logos on new rows, descriptions/badges render, education shows 3 entries with `Score:` lines — all matching the existing design language of neighbouring sections.
 
-- [ ] **Step 3: Footprint check**
+- [x] **Step 3: Footprint check**
 
 Run: `git status --porcelain`
 Expected beyond the never-stage list: only `.verify-github.mjs`, `.verify-exp.mjs` (untracked, by convention) and this plan file (about to be ticked). Nothing else.
 
-- [ ] **Step 4: Tick plan checkboxes and commit**
+- [x] **Step 4: Tick plan checkboxes and commit**
 
 Check every `- [x]` in this file, then:
 
