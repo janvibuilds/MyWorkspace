@@ -8,12 +8,12 @@ Replace the current square-cell heatmap in `#github` with the reference design: 
 
 ## What stays (unchanged)
 
-- `src/components/sections/github-contributions.tsx` — async server component, jogruber public API, `revalidate: 3600` (hourly ISR), last 365 days, `{date, count}` mapping, error fallback. **Data layer untouched.**
+- `src/components/sections/github-contributions.tsx` — async server component, jogruber public API, `revalidate: 3600` (hourly ISR), `{date, count}` mapping, error fallback. Fetch/ISR/error logic untouched. **Amended 2026-12-09 (user request):** display window narrowed from *last 365 days* to **Feb 1, 2026 → today** so circles are bigger (~45 columns instead of 53); the total above the calendar becomes the **sum of the displayed window** with the label `N contributions in 2026` (year derived from the window start).
 - Section position, `id="github"`, `github.` heading, total-contributions line, `View GitHub` link.
 - Tooltip behaviour: minimal, exact UTC date + count + singular/plural, anchored above the hovered cell outside the scroller, clamped to visible width (the review-fixed geometry).
 - All other sections, the theme, `globals.css`, no new dependencies.
 
-## What changes — `src/components/ui/git-hub-calendar.tsx` only
+## What changes — `src/components/ui/git-hub-calendar.tsx` + the data window in `github-contributions.tsx`
 
 ### 1. Cells: squares → numbered circles
 

@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- **Only these files change:** `src/components/ui/git-hub-calendar.tsx`, `.verify-github.mjs` (untracked), and the two docs committed in Task 1. `github-contributions.tsx`, `page.tsx`, `layout.tsx`, `globals.css`, and every other section stay byte-identical.
+- **Only these files change:** `src/components/ui/git-hub-calendar.tsx`, `src/components/sections/github-contributions.tsx` (display window + total label only — Task 4), `.verify-github.mjs` (untracked), and the docs committed in Task 1 / amended in Task 4. `page.tsx`, `layout.tsx`, `globals.css`, and every other section stay byte-identical.
 - DOM contracts that must survive (the verify script pins them): `#github` section + `h2` "github."; `[data-date]` / `[data-count]` on day cells; `[role="tooltip"]`; `[data-calendar-scroll]` on the horizontal scroller; `role="img"` + `aria-label` on the calendar root; legend swatch spans keep classes `h-[11px] w-[11px]` (selector depends on `h-[11px]`).
 - Ramp values (exact): level 0 `bg-foreground/[0.08]`, 1 `bg-foreground/30`, 2 `bg-foreground/55`, 3 `bg-foreground/80`, 4 `bg-foreground`.
 - Text colour rule (refines the doc's rule for contrast; the plan's contrast test proves it): level 1 → `text-foreground`, levels 2–4 → `text-background`, level 0 → no text at all (zero days blank). This holds ≥4.6:1 in both themes.
@@ -148,4 +148,46 @@ Check every `- [x]` in this file, then:
 ```bash
 git add docs/superpowers/plans/2026-12-09-github-calendar-dots.md
 git commit -m "docs: tick numbered-circle calendar plan checkboxes"
+```
+
+---
+
+### Task 4: Narrow the window — Feb 1, 2026 → today (user amendment)
+
+**Why:** 53 columns (Dec→Dec) makes circles ~11px. Feb 1, 2026 → today = 312 days ≈ 45 columns ≈ 14px circles. Feb 1, 2026 is a Sunday, so the grid starts clean (no leading padding). **User decisions:** fixed start `2026-02-01`; total = sum of the displayed window; label `N contributions in 2026` (year derived from the window start).
+
+**Files:**
+- Modify: `.verify-github.mjs` (untracked), `src/components/sections/github-contributions.tsx`, `docs/superpowers/{specs,plans}/2026-12-09-github-calendar-dots*.md` (amendments already written)
+
+**Interfaces:**
+- Consumes: unchanged API (`?y=last`, `revalidate: 3600`).
+- Produces: section renders `date >= "2026-02-01"` days only; `total` = their sum; label regex `([\d,]+) contributions in 2026`.
+
+- [ ] **Step 1: Update the verify script (RED)**
+
+| Check | Change |
+|---|---|
+| header `days` (line ~11) | `api.contributions.filter((d) => d.date >= "2026-02-01")` — same window the section renders; `total`, `maxCount`, span, tooltip `oldDay` all derive from it |
+| 4 calendar grid | `cells >= 40 * 7 && cells <= 50 * 7` (45–48 columns Feb→Dec; replaces `>= 52 * 7`) |
+| 5 total regex | `in the last year` → `in 2026` |
+| 23 no-JS regex | same wording change |
+
+Expected RED: `calendar grid`, `total matches API`, `date span`, `no client-side API calls` fail (product still renders 365 days + old wording); rest pass — including `zero days` (≥1 zero inside Feb→Dec) and `month labels` (Feb..Dec = 11 ≥ 10).
+
+- [ ] **Step 2: Change the data window (GREEN)**
+
+`github-contributions.tsx` only:
+1. Add `const START_DATE = "2026-02-01"; // display window: last Feb → today` beside `CONTRIBUTIONS_API`.
+2. `data.contributions.slice(-365)` → `data.contributions.filter(({ date }) => date >= START_DATE)`.
+3. Label: `contributions in the last year` → `contributions in {START_DATE.slice(0, 4)}` (renders `contributions in 2026`).
+
+- [ ] **Step 3: Gates**
+
+`npx tsc --noEmit` → 0; `node .verify-github.mjs` → 29/29; `npm run build` → 0 with `/` still `Revalidate 1h`.
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add src/components/sections/github-contributions.tsx
+git commit -m "feat: show GitHub calendar from last Feb with matching total"
 ```
