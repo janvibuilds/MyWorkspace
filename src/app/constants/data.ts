@@ -168,6 +168,8 @@ export const EXPERIENCE = [
   },
   {
     company: "Contra",
+    companyLink: "https://www.contra.com/",
+    logo: "/logos/contra.png",
     role: "Freelance Developer",
     period: "Apr 2023 - Present",
     location: "Remote",
@@ -188,6 +190,8 @@ export const EXPERIENCE = [
   },
   {
     company: "Edunet Foundation",
+    companyLink: "https://internship.aicte-india.org/internships/edunet",
+    logo: "/logos/edunet.png",
     role: "Cyber Security Intern",
     period: "Jan 2025 - Feb 2025",
     location: "Remote / India",
@@ -197,6 +201,8 @@ export const EXPERIENCE = [
   },
   {
     company: "Asterics Compute",
+    companyLink: "https://www.linkedin.com/company/asterics-compute/",
+    logo: "/logos/asterics.png",
     role: "Software Developer Intern",
     period: "Nov 2024 - Jan 2025",
     location: "Remote / Bhubaneswar Odisha, India",
