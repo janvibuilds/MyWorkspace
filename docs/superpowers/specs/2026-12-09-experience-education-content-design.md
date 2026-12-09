@@ -33,7 +33,7 @@ Bring the `#experience` and `#education` sections in line with the user's Linked
 
 - Renders as `Score: 92% PCM` / `Score: 91%` via the existing `Score: {score}` line.
 - Years **2022 / 2020** are my inference (B.Tech starts Nov 2022) — flagged to the user for correction.
-- No `institutionLink` → existing `href="#"` fallback (no school URL known; inventing one is worse).
+- `institutionLink`: **user-supplied during implementation** — `https://www.presidencyschool.co.in/` on both school rows (supersedes the initial no-link call; renders the real URL instead of the `href="#"` fallback).
 
 ## Approaches considered
 

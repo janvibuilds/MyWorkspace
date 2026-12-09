@@ -199,7 +199,7 @@ export const EXPERIENCE = [
     company: "Asterics Compute",
     role: "Software Developer Intern",
     period: "Nov 2024 - Jan 2025",
-    location: "Remote / Arunachal Pradesh, India",
+    location: "Remote / Bhubaneswar Odisha, India",
     description:
       "Built and shipped product features across the stack for a compute platform — developing backend APIs, integrating third-party services, and refining the front-end experience. Worked in a fast-moving team reviewing code, fixing bugs, and iterating on user feedback.",
     skills: ["React", "Node.js", "TypeScript", "REST APIs", "Git"],
@@ -217,12 +217,14 @@ export const EDUCATION = [
   {
     degree: "Class 12th (PCM)",
     institution: "Presidency Public School",
+    institutionLink: "https://www.presidencyschool.co.in/",
     period: "2022",
     score: "92% PCM",
   },
   {
     degree: "Class 10th",
     institution: "Presidency Public School",
+    institutionLink: "https://www.presidencyschool.co.in/",
     period: "2020",
     score: "91%",
   },
