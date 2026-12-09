@@ -46,14 +46,14 @@
 - Consumes: `http://localhost:3000/` (user's dev server) and the public contributions API (fetched from Node inside the script — unchanged).
 - Produces: the 29-check `check(name, pass, detail)` report below; DOM contracts listed in Global Constraints that Task 2 must satisfy.
 
-- [ ] **Step 1: Commit the approved design doc and this plan**
+- [x] **Step 1: Commit the approved design doc and this plan**
 
 ```bash
 git add docs/superpowers/specs/2026-12-09-github-calendar-dots-design.md docs/superpowers/plans/2026-12-09-github-calendar-dots.md
 git commit -m "docs: numbered-circle calendar design and implementation plan"
 ```
 
-- [ ] **Step 2: Update the script**
+- [x] **Step 2: Update the script**
 
 Edit `.verify-github.mjs` only — keep the skeleton, helpers (`parseColor`, `isGrayscale`, `lightness`), API fetch, and every existing check that isn't listed as changed. Changes, in script order:
 
@@ -74,7 +74,7 @@ Edit `.verify-github.mjs` only — keep the skeleton, helpers (`parseColor`, `is
 | 28 | numbers readable (light) | same assertion as 17, run right after `setTheme(false)` before the light screenshot |
 | 29 | zero console errors | **unchanged** (remains the last check) |
 
-- [ ] **Step 3: Run it to watch it fail (RED)**
+- [x] **Step 3: Run it to watch it fail (RED)**
 
 Run: `node .verify-github.mjs; echo "exit: $?"`
 Expected: exit 1. Checks 14–17, 18 (rounded-full), 20, and 28 fail against the current square cells with weekday labels; the rest should still pass. If a check crashes on a missing selector instead of reporting FAIL, harden it to report FAIL with a `missing` detail.
@@ -90,7 +90,7 @@ Expected: exit 1. Checks 14–17, 18 (rounded-full), 20, and 28 fail against the
 - Consumes: unchanged props; Task 1's checks pin the DOM.
 - Produces: same exports as today — `GitHubCalendar({ data, className })` and `ContributionDay { date; count }` — with cells now circular and containing their count text.
 
-- [ ] **Step 1: Restyle cells, text, weekday column, legend**
+- [x] **Step 1: Restyle cells, text, weekday column, legend**
 
 Edit `git-hub-calendar.tsx` (structure and logic — sorting, padding, weeks, month labels, tooltip state/geometry, `aria` — stay exactly as they are):
 
@@ -102,17 +102,17 @@ Edit `git-hub-calendar.tsx` (structure and logic — sorting, padding, weeks, mo
 6. Legend swatches: `rounded-[2px]` → `rounded-full`; keep classes `h-[11px] w-[11px]` and the `Less`/`More` labels.
 7. Hover: keep `hover:ring-1 hover:ring-foreground/30` (now on a circle) — no scale transforms.
 
-- [ ] **Step 2: Type-check**
+- [x] **Step 2: Type-check**
 
 Run: `npx tsc --noEmit`
 Expected: exit 0 (catches the removed `WEEKDAYS` constant if any reference remains).
 
-- [ ] **Step 3: Run verification (GREEN)**
+- [x] **Step 3: Run verification (GREEN)**
 
 Run: `node .verify-github.mjs; echo "exit: $?"`
 Expected: exit 0, 29/29 checks pass. If a check fails, decide product-bug vs test-bug: fix the test only when its expectation is demonstrably wrong (record the justification one line in the ledger), otherwise fix the product.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/ui/git-hub-calendar.tsx
@@ -126,22 +126,22 @@ git commit -m "feat: render GitHub calendar as numbered circles per reference de
 **Files:**
 - No new files; re-run gates, compare screenshots, tick this plan.
 
-- [ ] **Step 1: Production build**
+- [x] **Step 1: Production build**
 
 Run: `npm run build`
 Expected: exit 0. Note the `/` route line (should stay `Revalidate 1h`).
 
-- [ ] **Step 2: Full verify + visual comparison**
+- [x] **Step 2: Full verify + visual comparison**
 
 Run: `node .verify-github.mjs` → 29/29.
 Then view `github-desktop-dark.png`, `github-desktop-light.png`, `github-tablet.png`, `github-mobile.png` (in `C:/Users/ASUS/AppData/Local/Temp/opencode`) with the `read` tool **next to the reference** `public/Screenshot 2026-12-09 174001.png`: circles with numbers inside, month row on top, dot legend below, no weekday column, monochrome grey→white in both themes, no squashing/overflow, numbers legible. Fix any visual deviation (product change → re-run Task 2 Steps 2–3 and re-commit).
 
-- [ ] **Step 3: Footprint check**
+- [x] **Step 3: Footprint check**
 
 Run: `git status --porcelain`
 Expected beyond the user's pre-existing files (Global Constraints "Never stage" list): only `.verify-github.mjs` (untracked, by convention) and `docs/superpowers/plans/2026-12-09-github-calendar-dots.md` (about to be ticked). Nothing else.
 
-- [ ] **Step 4: Tick plan checkboxes and commit**
+- [x] **Step 4: Tick plan checkboxes and commit**
 
 Check every `- [x]` in this file, then:
 
@@ -163,7 +163,7 @@ git commit -m "docs: tick numbered-circle calendar plan checkboxes"
 - Consumes: unchanged API (`?y=last`, `revalidate: 3600`).
 - Produces: section renders `date >= "2026-02-01"` days only; `total` = their sum; label regex `([\d,]+) contributions in 2026`.
 
-- [ ] **Step 1: Update the verify script (RED)**
+- [x] **Step 1: Update the verify script (RED)**
 
 | Check | Change |
 |---|---|
@@ -174,18 +174,18 @@ git commit -m "docs: tick numbered-circle calendar plan checkboxes"
 
 Expected RED: `calendar grid`, `total matches API`, `date span`, `no client-side API calls` fail (product still renders 365 days + old wording); rest pass — including `zero days` (≥1 zero inside Feb→Dec) and `month labels` (Feb..Dec = 11 ≥ 10).
 
-- [ ] **Step 2: Change the data window (GREEN)**
+- [x] **Step 2: Change the data window (GREEN)**
 
 `github-contributions.tsx` only:
 1. Add `const START_DATE = "2026-02-01"; // display window: last Feb → today` beside `CONTRIBUTIONS_API`.
 2. `data.contributions.slice(-365)` → `data.contributions.filter(({ date }) => date >= START_DATE)`.
 3. Label: `contributions in the last year` → `contributions in {START_DATE.slice(0, 4)}` (renders `contributions in 2026`).
 
-- [ ] **Step 3: Gates**
+- [x] **Step 3: Gates**
 
 `npx tsc --noEmit` → 0; `node .verify-github.mjs` → 29/29; `npm run build` → 0 with `/` still `Revalidate 1h`.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/components/sections/github-contributions.tsx
